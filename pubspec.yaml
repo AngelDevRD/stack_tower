@@ -30,6 +30,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  angeldev_updater:
+    git:
+      url: https://github.com/AngelDevRD/angeldev-updater.git
+      path: packages/angeldev_updater
+      ref: v0.1.2
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.

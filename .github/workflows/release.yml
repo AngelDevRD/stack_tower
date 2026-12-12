@@ -87,7 +87,12 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: "3.44.1"
-          channel: "stable"
+          channel: "stable"      - name: Acceso a la libreria privada angeldev-updater
+        shell: bash
+        env:
+          LIB_TOKEN: ${{ secrets.ANGELDEV_LIB_TOKEN }}
+        run: git config --global url."https://x-access-token:${LIB_TOKEN}@github.com/AngelDevRD/angeldev-updater".insteadOf "https://github.com/AngelDevRD/angeldev-updater"
+
 
       - run: flutter pub get
 
@@ -138,7 +143,12 @@ jobs:
           flutter-version: "3.44.1"
           channel: "stable"
 
-      - run: flutter config --enable-windows-desktop
+      - run: flutter config --enable-windows-desktop      - name: Acceso a la libreria privada angeldev-updater
+        shell: bash
+        env:
+          LIB_TOKEN: ${{ secrets.ANGELDEV_LIB_TOKEN }}
+        run: git config --global url."https://x-access-token:${LIB_TOKEN}@github.com/AngelDevRD/angeldev-updater".insteadOf "https://github.com/AngelDevRD/angeldev-updater"
+
 
       - run: flutter pub get
 

@@ -1,3 +1,4 @@
+import 'package:angeldev_updater/updater_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -46,6 +47,7 @@ class StackTowerApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Stack Tower',
       debugShowCheckedModeBanner: false,
+      builder: (context, child) => AngelDevUpdateBanner(appId: 'stack-tower', child: child!),
       themeMode: themeMode,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF4C6EF5)),
