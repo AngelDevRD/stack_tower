@@ -87,7 +87,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: "3.44.1"
-          channel: "stable"      - name: Acceso a la libreria privada angeldev-updater
+          channel: "stable"
+      - name: Acceso a la libreria privada angeldev-updater
         shell: bash
         env:
           LIB_TOKEN: ${{ secrets.ANGELDEV_LIB_TOKEN }}
@@ -134,7 +135,7 @@ jobs:
   build-windows:
     needs: [version, verify-version]
     if: needs.version.outputs.skip != 'true'
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
 
@@ -143,7 +144,8 @@ jobs:
           flutter-version: "3.44.1"
           channel: "stable"
 
-      - run: flutter config --enable-windows-desktop      - name: Acceso a la libreria privada angeldev-updater
+      - run: flutter config --enable-windows-desktop
+      - name: Acceso a la libreria privada angeldev-updater
         shell: bash
         env:
           LIB_TOKEN: ${{ secrets.ANGELDEV_LIB_TOKEN }}
