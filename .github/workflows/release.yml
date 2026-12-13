@@ -139,6 +139,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Instalar unzip (el runner de Windows no lo trae)
+        run: choco install unzip -y --no-progress
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: "3.44.1"
